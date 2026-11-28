@@ -18,6 +18,7 @@ services:
       - https_proxy
       - http_proxy
       - no_proxy
+      - OLLAMA_KEEP_ALIVE
       - OLLAMA_CONTEXT_LENGTH
       - OLLAMA_KV_CACHE_TYPE=${OLLAMA_KV_CACHE_TYPE:-q8_0}
       - OLLAMA_FLASH_ATTENTION=${OLLAMA_FLASH_ATTENTION:-1}
