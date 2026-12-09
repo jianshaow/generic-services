@@ -17,6 +17,8 @@ services:
       - ~/.cache:/home/devel/.cache
       - ~/.config:/home/devel/.config
       - ~/.nvm:/home/devel/.nvm
+      - ~/.claude:/home/devel/.claude
+      - ~/.hermes:/home/devel/.hermes
       - ~/.copilot:/home/devel/.copilot
       - ~/.opencode:/home/devel/.opencode
     environment:
