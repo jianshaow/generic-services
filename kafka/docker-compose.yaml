@@ -1,6 +1,6 @@
 services:
   server:
-    image: apache/kafka:${image_ver:-4.1.2}
+    image: apache/kafka:${image_ver:-latest}
     hostname: kafka-server
     pull_policy: always
     restart: unless-stopped
