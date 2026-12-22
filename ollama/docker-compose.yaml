@@ -5,7 +5,13 @@ services:
     pull_policy: always
     restart: unless-stopped
     init: true
+    cap_add:
+      - SYS_ADMIN
     volumes:
+      - /run/dbus:/run/dbus
+      - /run/user/1000:/run/user/1000
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /mnt/wslg:/mnt/wslg
       - ~/.ollama:/home/devel/.ollama
       - ~/.local:/home/devel/.local
       - ~/.cache:/home/devel/.cache
@@ -19,6 +25,11 @@ services:
       - https_proxy
       - http_proxy
       - no_proxy
+      - DISPLAY
+      - WAYLAND_DISPLAY
+      - XDG_RUNTIME_DIR
+      - PULSE_SERVER
+      - DBUS_SESSION_BUS_ADDRESS
       - OLLAMA_KEEP_ALIVE
       - OLLAMA_CONTEXT_LENGTH
       - OLLAMA_KV_CACHE_TYPE=${OLLAMA_KV_CACHE_TYPE:-q8_0}

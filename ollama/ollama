@@ -9,6 +9,13 @@ fi
 
 docker run --rm -it --network host \
        -e https_proxy -e http_proxy -e no_proxy \
+       -e DBUS_SESSION_BUS_ADDRESS \
+       -e DISPLAY -e WAYLAND_DISPLAY \
+       -e XDG_RUNTIME_DIR -e PULSE_SERVER \
+       -v /tmp/.X11-unix:/tmp/.X11-unix \
+       -v /mnt/wslg:/mnt/wslg \
+       -v /run/dbus:/run/dbus \
+       -v /run/user/1000:/run/user/1000 \
        -v ~/.ollama:/home/devel/.ollama \
        -v ~/.local:/home/devel/.local \
        -v ~/.cache:/home/devel/.cache \
